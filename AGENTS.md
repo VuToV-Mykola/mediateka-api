@@ -2,12 +2,13 @@
 
 ## Checks
 
-Run all three before you report a change as done:
+Run all four before you report a change as done:
 
 ```sh
 npm run lint
 npm run typecheck
 npm run format:check
+npm run docs:lint
 ```
 
 Ask the user before you run `npm run db:reset`: it deletes all data in `dev.db`.
@@ -37,5 +38,6 @@ Reach for these before you write a new helper or schema.
 ## Docs
 
 - `PRD.md`: read it before you change endpoint behaviour, validation or a business rule, and when the intended behaviour of a request is unclear.
+- `docs/openapi.yaml`: update it together with the code when an endpoint changes.
 - `specs/`: one spec per feature. Read the feature's spec before you build or change that feature.
 - `ROADMAP.md`: read it when you choose the next task, or when the user asks what is planned.

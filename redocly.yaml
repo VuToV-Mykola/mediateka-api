@@ -1,0 +1,5 @@
+# The same rules as with no config file.
+extends:
+  - recommended
+# Redocly CLI sends usage telemetry unless it is turned off here.
+telemetry: off
