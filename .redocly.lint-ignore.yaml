@@ -1,0 +1,8 @@
+# This file instructs Redocly's linter to ignore the rules contained for specific parts of your API.
+# See https://redocly.com/docs/cli/ for more information.
+docs/openapi.yaml:
+  operation-4xx-response:
+    - "#/paths/~1docs/get/responses"
+    - "#/paths/~1docs~1openapi.yaml/get/responses"
+  operation-2xx-response:
+    - "#/paths/~1docs/get/responses"

@@ -229,6 +229,8 @@ paths:
       summary: List media items
       description: |
         Lists the current user's items, newest first, one page at a time.
+        With `type` and `status`, the list holds only the items that match
+        both; `totalItems` and `totalPages` count only those items.
         With `sort=rating`, the list is ordered by rating instead.
         Unknown query parameters are ignored.
       security:
@@ -239,6 +241,19 @@ paths:
           description: Show only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Show only items of these types: one type, or several separated by
+            commas, such as `book,game`. Values are lower case, without spaces
+            and without empty elements. A type repeated in the list changes
+            nothing. Give the list in one parameter: a repeated `type`
+            parameter answers 400. Works together with `status`, `sort` and
+            paging.
+          schema:
+            type: string
+            pattern: "^(book|movie|series|game)(,(book|movie|series|game))*$"
+          example: book,game
         - name: sort
           in: query
           description: |
@@ -305,6 +320,13 @@ paths:
                     errors:
                       status:
                         - 'Invalid option: expected one of "planned"|"in_progress"|"completed"'
+                unknownType:
+                  summary: Unknown type
+                  value:
+                    message: 'type.0: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
                 unknownSort:
                   summary: Unknown sort
                   value:

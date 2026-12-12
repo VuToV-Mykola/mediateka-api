@@ -11,7 +11,7 @@ mediateka-api is a REST API where a person keeps their own list of books, movies
 ## Features
 
 - **Account**: register (logs in at once), log in, log out, see the current user.
-- **Media list**: add an item, see one item, list items (paged, with an optional status filter and an optional sort by rating), change an item, delete an item.
+- **Media list**: add an item, see one item, list items (paged, with an optional status filter, an optional type filter and an optional sort by rating), change an item, delete an item.
 
 There are no other features.
 
@@ -45,13 +45,14 @@ There are no other features.
 ### Listing
 
 - The list shows newest items first.
+- The type filter takes one or more types and lists items of any of them.
 - A list sorted by rating shows ratings from 5 down to 1, then items without a rating. Items with the same rating, and items without a rating, show newest first.
 - A page has 20 items by default and at most 100.
 - Unknown query parameters are ignored.
 
 ## Out of scope
 
-These were considered and are not wanted now: session cleanup, sliding sessions, logging out of all devices, login rate limits, a maximum password length, filters other than status, search, and sort options other than by rating.
+These were considered and are not wanted now: session cleanup, sliding sessions, logging out of all devices, login rate limits, a maximum password length, filters other than status and type, search, and sort options other than by rating.
 
 ## Planned
 

@@ -30,6 +30,13 @@ export const updateMediaSchema = z
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  // One or more types, comma-separated: "book,game". A repeated parameter
+  // arrives as an array and fails the string check.
+  type: z
+    .string()
+    .transform((value) => value.split(","))
+    .pipe(z.array(mediaTypeSchema))
+    .optional(),
   sort: z.enum(["rating"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
@@ -39,6 +46,7 @@ export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
