@@ -89,7 +89,7 @@ Done when:
 - Changes to `PRD.md` and `README.md`.
 - Sorting the media list by rating and filtering it by type, from `ROADMAP.md`.
 - Other mismatches between `PRD.md` and `ROADMAP.md`.
-- Trimming spaces around an email, listed as planned in `PRD.md`.
+- Trimming spaces around an email.
 - Logging in from the page over plain `http://localhost` in `NODE_ENV=production`.
 - Automated tests for the other endpoints.
 

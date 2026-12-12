@@ -53,12 +53,3 @@ There are no other features.
 ## Out of scope
 
 These were considered and are not wanted now: session cleanup, sliding sessions, logging out of all devices, login rate limits, a maximum password length, filters other than status and type, search, and sort options other than by rating.
-
-## Planned
-
-- Trim spaces around an email before it is validated. Today an email with surrounding spaces is rejected.
-
-## Open questions
-
-- What comes next for the product (tests, a new feature, or fixes) is not decided.
-- Whether planned work moves from this file to a separate `ROADMAP.md` is not decided.
