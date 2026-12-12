@@ -45,6 +45,7 @@ There are no other features.
 ### Listing
 
 - The list shows newest items first.
+- The type filter takes one or more types and lists items of any of them.
 - A list sorted by rating shows ratings from 5 down to 1, then items without a rating. Items with the same rating, and items without a rating, show newest first.
 - A page has 20 items by default and at most 100.
 - Unknown query parameters are ignored.

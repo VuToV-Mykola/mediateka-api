@@ -3,3 +3,6 @@ extends:
   - recommended
 # Redocly CLI sends usage telemetry unless it is turned off here.
 telemetry: off
+rules:
+  # The project is private and has no license to state.
+  info-license: off
