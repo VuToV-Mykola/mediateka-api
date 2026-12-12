@@ -26,7 +26,7 @@ Done when:
 8. `sort` accepts exactly one value: `rating`, in lower case. Any other value answers 400, with the problem filed under `errors.sort`, the same way an invalid `status` is reported. Examples: `sort=title`, `sort=-rating`, `sort=Rating`.
 9. An empty value (`sort=`) answers 400 under `errors.sort`.
 10. A repeated parameter (`sort=rating&sort=rating`) answers 400 under `errors.sort`, even when every value is `rating`.
-11. The 400 message for `sort` is the same standard validation message that an invalid `status` gets, naming `rating` as the only allowed value, for example `sort: Invalid option: expected one of "rating"`.
+11. The contract for an invalid `sort` is the status 400 and the problem under `errors.sort`, and nothing else in `errors`. The message text is the standard text of the validation library, the same kind that an invalid `status` gets, and is not part of the contract. Today it reads `sort: Invalid input: expected "rating"`.
 
 ### Unchanged
 
@@ -52,11 +52,13 @@ Done when:
     - items with the same rating, newest first, then larger `id` first;
     - the order without `sort`;
     - `sort=rating` together with `status`;
+    - `sort=rating` together with `status` and paging in one request;
     - walking every page returns each item once;
     - `totalItems` and `totalPages` are the same with and without `sort`;
     - 400 under `errors.sort` for an unknown, an empty and a repeated `sort`;
     - another user's items are absent from a sorted list.
 18. `npm run docs:lint` reports `docs/openapi.yaml` as valid.
+19. When the feature is done, the task line in `ROADMAP.md` is marked done. The line stays.
 
 ## Edge cases
 
@@ -75,7 +77,6 @@ Done when:
 - Filtering by type, from `ROADMAP.md`.
 - Search and filters other than status.
 - Reporting the applied sort in the response.
-- Changing the status of the task line in `ROADMAP.md`: the user changes it after review.
 
 ## Open questions
 

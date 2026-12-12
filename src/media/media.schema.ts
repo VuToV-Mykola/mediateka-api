@@ -30,6 +30,7 @@ export const updateMediaSchema = z
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  sort: z.enum(["rating"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });

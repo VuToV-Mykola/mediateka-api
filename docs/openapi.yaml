@@ -229,6 +229,7 @@ paths:
       summary: List media items
       description: |
         Lists the current user's items, newest first, one page at a time.
+        With `sort=rating`, the list is ordered by rating instead.
         Unknown query parameters are ignored.
       security:
         - sessionCookie: []
@@ -238,6 +239,17 @@ paths:
           description: Show only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Order the list by rating: ratings from 5 down to 1, then items
+            without a rating. Items with the same rating, and items without a
+            rating, are ordered newest first, then by larger `id`. Without
+            `sort`, the list is ordered newest first, then by larger `id`.
+            Works together with `status` and paging.
+          schema:
+            type: string
+            enum: [rating]
         - name: page
           in: query
           schema:
@@ -293,6 +305,13 @@ paths:
                     errors:
                       status:
                         - 'Invalid option: expected one of "planned"|"in_progress"|"completed"'
+                unknownSort:
+                  summary: Unknown sort
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort:
+                        - 'Invalid input: expected "rating"'
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
