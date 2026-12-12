@@ -37,3 +37,4 @@ Reach for these before you write a new helper or schema.
 ## Docs
 
 - `PRD.md`: read it before you change endpoint behaviour, validation or a business rule, and when the intended behaviour of a request is unclear.
+- `ROADMAP.md`: read it when you choose the next task, or when the user asks what is planned.
